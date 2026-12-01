@@ -1,5 +1,12 @@
 # Update-Verlauf
 
+## 1.17 – 1. Dezember 2026
+- Neue Highlights oben auf der Seite: Regen, starke Böen, Frost, Temperatursprünge, Vergleich mit gestern und hoher UV-Index auf einen Blick
+- Die Stunden- und die 10-Tage-Vorhersage lassen sich zwischen Bedingungen, Niederschlag und Wind umschalten
+- Niederschlag zeigt Balken mit Menge und Wahrscheinlichkeit, Wind zeigt Richtung, Geschwindigkeit und Böen
+- Die App dreht sich jetzt ins Querformat: Temperatur links, Karten rechts
+- Neues extragroßes Widget mit Stunden, Highlights und 10 Tagen
+
 ## 1.16 – 21. November 2026
 - Widget-Wolken werden nach dem Standby nicht mehr abgehackt: Die Schleife läuft weiter, solange sich der Himmel nicht sichtbar ändert; Temperatur und Text werden trotzdem aktualisiert
 

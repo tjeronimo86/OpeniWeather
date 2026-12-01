@@ -12,6 +12,9 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import android.content.res.Configuration
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -51,14 +54,21 @@ fun WeatherPage(
     bottomPadding: Dp,
     startItem: Int = 0,
     fxOverride: CardFxOverride? = null,
+    startMode: ForecastMode = ForecastMode.CONDITIONS,
 ) {
     val insets = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val list = rememberLazyListState(initialFirstVisibleItemIndex = startItem)
     val density = LocalDensity.current
-    val sticky = remember(list, insets) { StickyContext(list, with(density) { (insets + PinnedBelowInset).toPx() }) }
+    // Im Querformat steht der Kopf links neben der Liste, die Karten kleben dann oben fest
+    val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val pinned = if (landscape) insets + 8.dp else insets + PinnedBelowInset
+    val sticky = remember(list, pinned) { StickyContext(list, with(density) { pinned.toPx() }) }
     val scroll: () -> Float = {
-        if (list.firstVisibleItemIndex > 0) 100000f else list.firstVisibleItemScrollOffset.toFloat()
+        if (landscape) 0f else if (list.firstVisibleItemIndex > 0) 100000f else list.firstVisibleItemScrollOffset.toFloat()
     }
+    var modeName by rememberSaveable { mutableStateOf(startMode.name) }
+    val mode = ForecastMode.valueOf(modeName)
+    val onMode: (ForecastMode) -> Unit = { modeName = it.name }
     val tint = remember(weather) { weather?.let { cardTint(skyFor(it)) } ?: Color(0x55123F7D) }
 
     val sky = remember(weather) { weather?.let { skyFor(it) } }
@@ -67,23 +77,39 @@ fun WeatherPage(
     val temp = fxOverride?.temp ?: weather?.current?.temp?.takeUnless { it.isNaN() } ?: 15.0
     ProvideCardFx(rain, snow, temp) {
     CompositionLocalProvider(LocalCardTint provides tint) {
-        Box(Modifier.fillMaxSize()) {
+        val content: @Composable (Dp) -> Unit = { top ->
             PullToRefreshBox(isRefreshing = refreshing, onRefresh = onRefresh, modifier = Modifier.fillMaxSize()) {
                 if (weather != null && weather.days.isNotEmpty()) {
-                    PageList(list, sticky, weather, insets, bottomPadding, onDetail, onMap)
+                    PageList(list, sticky, weather, top, bottomPadding, mode, onMode, onDetail, onMap)
                 } else {
                     LazyColumn(state = list, modifier = Modifier.fillMaxSize()) {
                         item {
                             Text(
                                 errorText ?: tr(R.string.loading_weather),
                                 fontSize = 15.sp, textAlign = TextAlign.Center,
-                                modifier = Modifier.fillMaxWidth().padding(top = insets + HeaderHeight, start = 30.dp, end = 30.dp),
+                                modifier = Modifier.fillMaxWidth().padding(top = top, start = 30.dp, end = 30.dp),
                             )
                         }
                     }
                 }
             }
-            Header(place, weather, insets, scroll, demoName, onCycleDemo)
+        }
+        if (landscape) {
+            Row(
+                Modifier
+                    .fillMaxSize()
+                    .windowInsetsPadding(WindowInsets.displayCutout.union(WindowInsets.navigationBars).only(WindowInsetsSides.Horizontal)),
+            ) {
+                Box(Modifier.weight(.42f).fillMaxHeight()) {
+                    Header(place, weather, insets, scroll, demoName, onCycleDemo)
+                }
+                Box(Modifier.weight(.58f).fillMaxHeight()) { content(insets + 12.dp) }
+            }
+        } else {
+            Box(Modifier.fillMaxSize()) {
+                content(insets + HeaderHeight)
+                Header(place, weather, insets, scroll, demoName, onCycleDemo)
+            }
         }
     }
 }
@@ -94,8 +120,10 @@ private fun PageList(
     list: LazyListState,
     sticky: StickyContext,
     w: Weather,
-    insets: Dp,
+    top: Dp,
     bottomPadding: Dp,
+    mode: ForecastMode,
+    onMode: (ForecastMode) -> Unit,
     onDetail: (DetailRequest) -> Unit,
     onMap: () -> Unit,
 ) {
@@ -106,12 +134,18 @@ private fun PageList(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = bottomPadding + 20.dp),
         verticalArrangement = Arrangement.spacedBy(gap),
     ) {
-        item(key = "top") { Spacer(Modifier.height(insets + HeaderHeight)) }
+        item(key = "top") { Spacer(Modifier.height(top)) }
         w.alerts.take(3).forEachIndexed { i, alert ->
             item(key = "alert$i") { AlertCard(alert, w.zone, "alert$i", sticky) }
         }
-        item(key = "hourly") { HourlyCard(w, "hourly", sticky) { onDetail(DetailRequest(Metric.TEMP)) } }
-        item(key = "days") { TenDayCard(w, "days", sticky) { onDetail(DetailRequest(Metric.TEMP, it.date)) } }
+        val metric = when (mode) {
+            ForecastMode.CONDITIONS -> Metric.TEMP
+            ForecastMode.PRECIP -> Metric.RAIN
+            ForecastMode.WIND -> Metric.WIND
+        }
+        item(key = "highlights") { HighlightsCard(w, "highlights", sticky) { onDetail(DetailRequest(Metric.TEMP)) } }
+        item(key = "hourly") { HourlyCard(w, "hourly", sticky, mode, onMode) { onDetail(DetailRequest(metric)) } }
+        item(key = "days") { TenDayCard(w, "days", sticky, mode) { onDetail(DetailRequest(metric, it.date)) } }
         item(key = "map") { MapCard("map", sticky, onMap) }
         item(key = "wind") { WindCard(w, "wind", sticky) { onDetail(DetailRequest(Metric.WIND)) } }
         item(key = "r1") {

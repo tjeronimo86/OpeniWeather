@@ -14,8 +14,8 @@ android {
         minSdk = 33
         targetSdk = 35
         // Die Build-Nummer aus GitHub Actions: Anzeige in der App und Release passen zusammen
-        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 17
-        versionName = "1.16"
+        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 18
+        versionName = "1.17"
     }
 
     // Fester Schluessel im Repo: Jeder CI-Build traegt dieselbe Signatur,

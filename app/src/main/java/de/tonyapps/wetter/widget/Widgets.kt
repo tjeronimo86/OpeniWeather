@@ -46,6 +46,7 @@ object Widgets {
         WidgetStyle.SMALL to SmallWidget::class.java,
         WidgetStyle.MEDIUM to MediumWidget::class.java,
         WidgetStyle.LARGE to LargeWidget::class.java,
+        WidgetStyle.XL to XLWidget::class.java,
         WidgetStyle.DAILY to DailyWidget::class.java,
         WidgetStyle.SUN to SunWidget::class.java,
     )
@@ -261,5 +262,6 @@ abstract class WeatherWidget(private val style: WidgetStyle) : AppWidgetProvider
 class SmallWidget : WeatherWidget(WidgetStyle.SMALL)
 class MediumWidget : WeatherWidget(WidgetStyle.MEDIUM)
 class LargeWidget : WeatherWidget(WidgetStyle.LARGE)
+class XLWidget : WeatherWidget(WidgetStyle.XL)
 class DailyWidget : WeatherWidget(WidgetStyle.DAILY)
 class SunWidget : WeatherWidget(WidgetStyle.SUN)

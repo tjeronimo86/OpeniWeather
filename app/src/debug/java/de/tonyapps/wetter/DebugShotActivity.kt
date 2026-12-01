@@ -22,6 +22,7 @@ class DebugShotActivity : ComponentActivity() {
         enableEdgeToEdge()
         val scene = intent.getIntExtra("scene", 1)
         val scroll = intent.getIntExtra("scroll", 0)
+        val mode = de.tonyapps.wetter.ui.ForecastMode.entries[intent.getIntExtra("mode", 0)]
         val scale = if (intent.getIntExtra("hi", 0) == 1) 1.5f else 5f
         val sky = DEMO_SCENES[scene].second
         val temp = intent.getFloatExtra("temp", Float.NaN).toDouble().takeUnless { it.isNaN() }
@@ -39,6 +40,7 @@ class DebugShotActivity : ComponentActivity() {
                         place = place, weather = weather, errorText = null, refreshing = false, onRefresh = {},
                         demoName = null, onCycleDemo = {}, onDetail = {}, onMap = {},
                         bottomPadding = 20.dp, startItem = scroll, fxOverride = de.tonyapps.wetter.ui.CardFxOverride(sky.rain, sky.snow, temp),
+                        startMode = mode,
                     )
                 }
             }

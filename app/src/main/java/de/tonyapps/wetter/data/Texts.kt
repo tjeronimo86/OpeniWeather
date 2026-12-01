@@ -83,11 +83,11 @@ private fun isWet(k: Kind) = k in setOf(Kind.DRIZZLE, Kind.RAIN, Kind.HEAVY_RAIN
  * Der Kurztext ueber der Stundenleiste, z. B. "Gewitter erwartet gegen 21:00."
  * Reihenfolge: Gewitter > laufender Niederschlag > kommender Niederschlag > Allgemeines.
  */
-fun summary(w: Weather): String {
+fun summary(w: Weather, withGusts: Boolean = true): String {
     val next = w.hoursFromNow.take(13)
     if (next.isEmpty()) return conditionText(w.current.code, w.current.isDay)
     val gust = next.take(12).map { it.gust }.filter { !it.isNaN() }.maxOrNull()?.roundToInt()
-    val gustText = if (gust != null && gust >= 12) " " + tr(R.string.sum_gusts, gust) else ""
+    val gustText = if (withGusts && gust != null && gust >= 12) " " + tr(R.string.sum_gusts, gust) else ""
     val nowKind = kindOf(w.current.code)
 
     if (nowKind != Kind.THUNDER) {

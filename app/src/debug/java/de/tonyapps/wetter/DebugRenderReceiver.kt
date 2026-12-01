@@ -44,7 +44,7 @@ class DebugRenderReceiver : BroadcastReceiver() {
                 val renderer = WidgetRenderer(context)
                 val language = java.util.Locale.getDefault().language
                 listOf(
-                    WidgetStyle.SMALL to 1, WidgetStyle.MEDIUM to 3, WidgetStyle.LARGE to 7,
+                    WidgetStyle.SMALL to 1, WidgetStyle.MEDIUM to 3, WidgetStyle.LARGE to 7, WidgetStyle.XL to 1,
                     WidgetStyle.DAILY to 1, WidgetStyle.SUN to 9,
                 ).forEach { (style, scene) ->
                     val bitmap = renderer.render(style, place, weather, style.defaultW, style.defaultH, DEMO_SCENES[scene].second)

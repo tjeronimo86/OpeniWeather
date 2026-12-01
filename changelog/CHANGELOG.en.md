@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.17 – December 1, 2026
+- New Highlights at the top of the page: rain, strong gusts, frost, temperature swings, comparison with yesterday and high UV at a glance
+- The hourly and 10-day forecasts switch between Conditions, Precipitation and Wind
+- Precipitation shows bars with amount and probability; Wind shows direction, speed and gusts
+- The app now rotates to landscape: temperature on the left, cards on the right
+- New extra-large widget with hours, Highlights and 10 days
+
 ## 1.16 – November 21, 2026
 - Widget clouds no longer cut off after standby: the loop keeps running as long as the sky doesn't visibly change; temperature and text still update
 

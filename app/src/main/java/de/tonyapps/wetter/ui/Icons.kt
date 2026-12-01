@@ -132,7 +132,7 @@ private fun DrawScope.flakes(s: Float, phase: Float, n: Int) {
     }
 }
 
-enum class Glyph { CALENDAR, CLOCK, SUN, SUNSET, WIND, DROP, THERMO, HUMIDITY, EYE, GAUGE, MOON, AIR, MAP, WARN, REFRESH }
+enum class Glyph { CALENDAR, CLOCK, SUN, SUNSET, WIND, DROP, THERMO, HUMIDITY, EYE, GAUGE, MOON, AIR, MAP, WARN, REFRESH, SPARKLE, CLOUD_SUN, ARROW, SNOWFLAKE }
 
 /** Kleine Liniensymbole in den Kartenkoepfen. */
 @Composable
@@ -243,6 +243,57 @@ fun GlyphIcon(glyph: Glyph, size: Dp, color: Color, modifier: Modifier = Modifie
                     close()
                 }
                 drawPath(p, color)
+            }
+            Glyph.SPARKLE -> {
+                // Vierzackiger Stern wie bei den Highlights
+                val p = Path().apply {
+                    moveTo(s * .5f, s * .04f)
+                    quadraticBezierTo(s * .56f, s * .44f, s * .96f, s * .5f)
+                    quadraticBezierTo(s * .56f, s * .56f, s * .5f, s * .96f)
+                    quadraticBezierTo(s * .44f, s * .56f, s * .04f, s * .5f)
+                    quadraticBezierTo(s * .44f, s * .44f, s * .5f, s * .04f)
+                    close()
+                }
+                drawPath(p, color)
+            }
+            Glyph.CLOUD_SUN -> {
+                drawCircle(color, s * .17f, Offset(s * .64f, s * .34f), style = stroke)
+                for (i in 0 until 5) {
+                    val a = (-PI / 2 + i * PI / 4 - PI / 4).toFloat()
+                    val d = Offset(cos(a), sin(a))
+                    val c = Offset(s * .64f, s * .34f)
+                    line(c + d * (s * .25f), c + d * (s * .33f))
+                }
+                val p = Path().apply {
+                    moveTo(s * .2f, s * .86f)
+                    lineTo(s * .7f, s * .86f)
+                    cubicTo(s * .86f, s * .86f, s * .88f, s * .6f, s * .7f, s * .6f)
+                    cubicTo(s * .66f, s * .44f, s * .4f, s * .42f, s * .36f, s * .58f)
+                    cubicTo(s * .2f, s * .56f, s * .06f, s * .7f, s * .2f, s * .86f)
+                    close()
+                }
+                drawPath(p, color)
+            }
+            Glyph.ARROW -> {
+                // Zeigt nach oben; gedreht wird von aussen
+                val p = Path().apply {
+                    moveTo(s * .5f, s * .04f)
+                    lineTo(s * .84f, s * .5f)
+                    lineTo(s * .6f, s * .5f)
+                    lineTo(s * .6f, s * .94f)
+                    lineTo(s * .4f, s * .94f)
+                    lineTo(s * .4f, s * .5f)
+                    lineTo(s * .16f, s * .5f)
+                    close()
+                }
+                drawPath(p, color)
+            }
+            Glyph.SNOWFLAKE -> {
+                for (i in 0 until 3) {
+                    val a = (i * PI / 3).toFloat()
+                    val d = Offset(cos(a), sin(a)) * (s * .44f)
+                    line(center - d, center + d)
+                }
             }
             Glyph.WARN -> {
                 val p = Path().apply {

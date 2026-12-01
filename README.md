@@ -23,10 +23,12 @@ Kotlin und Jetpack Compose, ab Android 13.
 ## Funktionen
 
 - Himmel als Shader, passend zu Wetterlage, Tageszeit und Mondphase
-- Stundenleiste, 10-Tage-Vorhersage mit Temperaturbalken und Detailkurven
+- Highlights mit dem Wichtigsten des Tages
+- Stundenleiste und 10-Tage-Vorhersage, umschaltbar zwischen Bedingungen, Niederschlag und Wind
 - UV-Index, Wind, Niederschlag, Luftfeuchte, Sichtweite, Luftdruck, Luftqualität, Mond
 - Karte mit Regenradar, Temperatur und Wind
-- Mehrere Orte und Widgets für den Startbildschirm
+- Hoch- und Querformat
+- Mehrere Orte und Widgets für den Startbildschirm, auch extragroß
 - Update-Suche mit Download der neuen Version
 - Sprachen: Deutsch, Englisch, Französisch, Spanisch, Portugiesisch (Portugal), Polnisch
 

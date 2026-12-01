@@ -23,10 +23,12 @@ Kotlin and Jetpack Compose, Android 13 or newer.
 ## Features
 
 - Sky rendered as a shader, matching the weather, time of day and moon phase
-- Hourly strip, 10-day forecast with temperature bars and detail charts
+- Highlights with the day's need-to-know weather
+- Hourly strip and 10-day forecast, switchable between Conditions, Precipitation and Wind
 - UV index, wind, precipitation, humidity, visibility, pressure, air quality, moon
 - Map with rain radar, temperature and wind
-- Multiple locations and home screen widgets
+- Portrait and landscape
+- Multiple locations and home screen widgets, including extra large
 - Update check with a download link for new versions
 - Languages: German, English, French, Spanish, Portuguese (Portugal), Polish
 

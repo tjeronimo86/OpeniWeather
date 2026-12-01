@@ -21,6 +21,8 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.content.res.ResourcesCompat
 import de.tonyapps.wetter.R
 import de.tonyapps.wetter.data.Day
+import de.tonyapps.wetter.data.HighlightKind
+import de.tonyapps.wetter.data.highlights
 import de.tonyapps.wetter.data.Place
 import de.tonyapps.wetter.data.Weather
 import de.tonyapps.wetter.data.clock
@@ -50,6 +52,7 @@ enum class WidgetStyle(val defaultW: Int, val defaultH: Int) {
     SMALL(158, 158),
     MEDIUM(338, 158),
     LARGE(338, 354),
+    XL(338, 560),
     DAILY(338, 158),
     SUN(158, 158),
 }
@@ -143,6 +146,15 @@ class WidgetRenderer(private val context: Context) {
                 hourly(c, w, pad, hourlyBottom, width - 2 * pad)
                 line(c, pad, hourlyBottom + 9f, width - pad)
                 days(c, w, pad, hourlyBottom + 14f, width - 2 * pad, height - pad + 3f, 30f, 7)
+            }
+            WidgetStyle.XL -> {
+                header(c, place, w, width, pad)
+                val hourlyBottom = 142f
+                hourly(c, w, pad, hourlyBottom, width - 2 * pad)
+                line(c, pad, hourlyBottom + 9f, width - pad)
+                val notesBottom = notes(c, w, pad, hourlyBottom + 29f, width - 2 * pad, 3)
+                line(c, pad, notesBottom + 9f, width - pad)
+                days(c, w, pad, notesBottom + 14f, width - 2 * pad, height - pad + 3f, 30f, 10)
             }
             WidgetStyle.DAILY -> {
                 compactHeader(c, place, w, width, pad)
@@ -273,6 +285,27 @@ class WidgetRenderer(private val context: Context) {
             icon(c, if (now) w.current.code else h.code, if (now) w.current.isDay else h.isDay, cx - 11f, bottom - 38f, 22f)
             label(c, (if (now) w.current.temp else h.temp).deg(), cx, bottom, 13.5f, medium, col, Paint.Align.CENTER)
         }
+    }
+
+    /** Highlights als kurze Zeilen mit farbigem Punkt; gibt die Grundlinie der letzten Zeile zurueck. */
+    private fun notes(c: Canvas, w: Weather, x: Float, firstBaseline: Float, width: Float, max: Int): Float {
+        val list = highlights(w).take(max)
+        var base = firstBaseline
+        list.forEachIndexed { i, h ->
+            fill.shader = null
+            fill.color = when (h.kind) {
+                HighlightKind.SUMMARY -> -1
+                HighlightKind.WIND -> 0xFF5EE0C8.toInt()
+                HighlightKind.FROST -> 0xFFB8E1FF.toInt()
+                HighlightKind.TEMP -> 0xFFFFB340.toInt()
+                HighlightKind.UV -> 0xFFFFD60A.toInt()
+                HighlightKind.RAIN_TOMORROW -> 0xFF5AC8FA.toInt()
+            }
+            c.drawCircle(x + 3f, base - 4f, 2.6f, fill)
+            label(c, h.text, x + 11f, base, if (i == 0) 12.5f else 12f, if (i == 0) medium else regular, width - 11f, alpha = if (i == 0) 255 else 225)
+            if (i < list.lastIndex) base += 18f
+        }
+        return base
     }
 
     /** Tageszeilen mit denselben Temperaturbalken wie in der App. */

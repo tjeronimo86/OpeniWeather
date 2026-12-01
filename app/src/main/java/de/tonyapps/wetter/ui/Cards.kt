@@ -1,6 +1,7 @@
 package de.tonyapps.wetter.ui
 
 import de.tonyapps.wetter.R
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -104,48 +105,79 @@ private fun slots(w: Weather): List<Slot> {
 }
 
 @Composable
-fun HourlyCard(w: Weather, key: Any, sticky: StickyContext, onOpen: () -> Unit) {
+fun HourlyCard(
+    w: Weather,
+    key: Any,
+    sticky: StickyContext,
+    mode: ForecastMode,
+    onMode: (ForecastMode) -> Unit,
+    onOpen: () -> Unit,
+) {
     val list = remember(w) { slots(w) }
+    val hours = remember(w) { list.filterIsInstance<Slot.Forecast>() }
+    // Gemeinsamer Massstab, damit die Balken untereinander vergleichbar sind
+    val scaleMm = remember(w) { (hours.maxOfOrNull { if (it.hour.precip.isNaN()) 0.0 else it.hour.precip } ?: 0.0).coerceAtLeast(1.0) }
     GlassCard(
         key, sticky, Modifier.fillMaxWidth(),
         header = {
             Column {
-                Text(summary(w), fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.clickable(onClick = onOpen).padding(horizontal = 14.dp, vertical = 11.dp).fillMaxWidth())
+                ModeHeader(mode, onMode)
                 Hairline(Modifier.padding(start = 14.dp))
             }
         },
     ) {
         LazyRow(
+            Modifier.animateContentSize(tween(260)),
             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            items(list) { slot ->
-                Column(
-                    Modifier
-                        .width(62.dp)
-                        .clickable(onClick = onOpen),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    when (slot) {
-                        is Slot.Forecast -> {
-                            val h = slot.hour
-                            Text(if (slot.now) tr(R.string.now) else hourLabel(h.time, w.zone), fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1)
-                            Spacer(Modifier.height(7.dp))
-                            IconWithPop(if (slot.now) w.current.code else h.code, if (slot.now) w.current.isDay else h.isDay, h.pop)
-                            Spacer(Modifier.height(5.dp))
-                            Text((if (slot.now) w.current.temp else h.temp).deg(), fontSize = 18.sp, fontWeight = FontWeight.Medium)
-                        }
-                        is Slot.SunEvent -> {
-                            Text(clock(slot.time, w.zone), fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1)
-                            Spacer(Modifier.height(7.dp))
-                            Box(Modifier.height(44.dp), contentAlignment = Alignment.Center) {
-                                GlyphIcon(Glyph.SUNSET, 26.dp, Color(0xFFFFD33D))
-                            }
-                            Spacer(Modifier.height(5.dp))
-                            Text(tr(if (slot.rise) R.string.rise_short else R.string.set_short), fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1)
-                        }
+            when (mode) {
+                ForecastMode.CONDITIONS -> items(list) { slot -> ConditionSlot(w, slot, onOpen) }
+                ForecastMode.PRECIP -> items(hours.size) { i ->
+                    val s = hours[i]
+                    Box(Modifier.clickable(onClick = onOpen)) {
+                        PrecipHour(if (s.now) tr(R.string.now) else hourLabel(s.hour.time, w.zone), s.hour, scaleMm, 60L + i * 25L)
                     }
                 }
+                ForecastMode.WIND -> items(hours.size) { i ->
+                    val s = hours[i]
+                    Box(Modifier.clickable(onClick = onOpen)) {
+                        WindHour(
+                            if (s.now) tr(R.string.now) else hourLabel(s.hour.time, w.zone), s.hour,
+                            if (s.now) w.current.wind else s.hour.wind, 60L + i * 25L,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ConditionSlot(w: Weather, slot: Slot, onOpen: () -> Unit) {
+    Column(
+        Modifier
+            .width(62.dp)
+            .clickable(onClick = onOpen),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        when (slot) {
+            is Slot.Forecast -> {
+                val h = slot.hour
+                Text(if (slot.now) tr(R.string.now) else hourLabel(h.time, w.zone), fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+                Spacer(Modifier.height(7.dp))
+                IconWithPop(if (slot.now) w.current.code else h.code, if (slot.now) w.current.isDay else h.isDay, h.pop)
+                Spacer(Modifier.height(5.dp))
+                Text((if (slot.now) w.current.temp else h.temp).deg(), fontSize = 18.sp, fontWeight = FontWeight.Medium)
+            }
+            is Slot.SunEvent -> {
+                Text(clock(slot.time, w.zone), fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+                Spacer(Modifier.height(7.dp))
+                Box(Modifier.height(44.dp), contentAlignment = Alignment.Center) {
+                    GlyphIcon(Glyph.SUNSET, 26.dp, Color(0xFFFFD33D))
+                }
+                Spacer(Modifier.height(5.dp))
+                Text(tr(if (slot.rise) R.string.rise_short else R.string.set_short), fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1)
             }
         }
     }
@@ -164,15 +196,17 @@ private fun IconWithPop(code: Int, isDay: Boolean, pop: Double) {
 // ---------- 10-Tage-Vorhersage mit Temperaturbalken ----------
 
 @Composable
-fun TenDayCard(w: Weather, key: Any, sticky: StickyContext, onDay: (Day) -> Unit) {
+fun TenDayCard(w: Weather, key: Any, sticky: StickyContext, mode: ForecastMode = ForecastMode.CONDITIONS, onDay: (Day) -> Unit) {
     val days = w.upcomingDays.take(10)
     val lowest = days.minOf { it.min }
     val highest = days.maxOf { it.max }
+    val maxMm = days.maxOf { if (it.precip.isNaN()) 0.0 else it.precip }.coerceAtLeast(2.0)
+    val maxGust = days.maxOf { if (it.gustMax.isNaN()) 0.0 else it.gustMax }
     GlassCard(
         key, sticky, Modifier.fillMaxWidth(),
         header = {
             Column {
-                CardTitle(Glyph.CALENDAR, tr(R.string.t_ten_days))
+                CardTitle(Glyph.CALENDAR, if (mode == ForecastMode.CONDITIONS) tr(R.string.t_ten_days) else tr(R.string.t_ten_days) + " · " + tr(mode.title))
                 Hairline(Modifier.padding(start = 14.dp))
             }
         },
@@ -184,6 +218,10 @@ fun TenDayCard(w: Weather, key: Any, sticky: StickyContext, onDay: (Day) -> Unit
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(if (i == 0) tr(R.string.today) else weekdayShort(d), fontSize = 17.sp, fontWeight = FontWeight.Medium, modifier = Modifier.width(60.dp))
+                    when (mode) {
+                    ForecastMode.PRECIP -> PrecipDayRow(d, maxMm, 120L + i * 55L, Modifier.weight(1f))
+                    ForecastMode.WIND -> WindDayRow(d, maxGust, 120L + i * 55L, Modifier.weight(1f))
+                    ForecastMode.CONDITIONS -> {
                     Box(Modifier.width(38.dp), contentAlignment = Alignment.Center) { IconWithPop(d.code, true, d.pop) }
                     Spacer(Modifier.width(10.dp))
                     Text(d.min.deg(), fontSize = 17.sp, fontWeight = FontWeight.Medium, color = Color.White.copy(alpha = .58f), textAlign = TextAlign.End, modifier = Modifier.width(38.dp))
@@ -197,6 +235,8 @@ fun TenDayCard(w: Weather, key: Any, sticky: StickyContext, onDay: (Day) -> Unit
                     )
                     Spacer(Modifier.width(9.dp))
                     Text(d.max.deg(), fontSize = 17.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.End, modifier = Modifier.width(38.dp))
+                    }
+                    }
                 }
                 if (i < days.lastIndex) Hairline()
             }
