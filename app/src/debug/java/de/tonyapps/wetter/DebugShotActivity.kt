@@ -19,6 +19,7 @@ import de.tonyapps.wetter.ui.WetterTheme
 class DebugShotActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (intent.getIntExtra("land", 0) == 1) requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
         enableEdgeToEdge()
         val scene = intent.getIntExtra("scene", 1)
         val scroll = intent.getIntExtra("scroll", 0)

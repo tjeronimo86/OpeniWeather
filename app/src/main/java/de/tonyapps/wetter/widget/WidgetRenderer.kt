@@ -302,10 +302,41 @@ class WidgetRenderer(private val context: Context) {
                 HighlightKind.RAIN_TOMORROW -> 0xFF5AC8FA.toInt()
             }
             c.drawCircle(x + 3f, base - 4f, 2.6f, fill)
-            label(c, h.text, x + 11f, base, if (i == 0) 12.5f else 12f, if (i == 0) medium else regular, width - 11f, alpha = if (i == 0) 255 else 225)
+            val size = if (i == 0) 12.5f else 12f
+            val face = if (i == 0) medium else regular
+            // Die erste Zeile darf umbrechen, sonst faellt der zweite Satz weg
+            val lines = wrap(h.text, size, face, width - 11f, if (i == 0) 2 else 1)
+            lines.forEachIndexed { j, part ->
+                label(c, part, x + 11f, base, size, face, width - 11f, alpha = if (i == 0) 255 else 225)
+                if (j < lines.lastIndex) base += 16f
+            }
             if (i < list.lastIndex) base += 18f
         }
         return base
+    }
+
+    /** Bricht an Wortgrenzen um; was nicht passt, kuerzt `label` mit Auslassungszeichen. */
+    private fun wrap(s: String, size: Float, face: Typeface, maxWidth: Float, maxLines: Int): List<String> {
+        text.typeface = face
+        text.textSize = size
+        val lines = mutableListOf<String>()
+        var line = ""
+        val words = s.split(" ")
+        for ((i, word) in words.withIndex()) {
+            val tryLine = if (line.isEmpty()) word else "$line $word"
+            if (text.measureText(tryLine) <= maxWidth || line.isEmpty()) {
+                line = tryLine
+            } else {
+                if (lines.size == maxLines - 1) {
+                    lines += words.subList(i - (line.count { it == ' ' } + 1), words.size).joinToString(" ")
+                    return lines
+                }
+                lines += line
+                line = word
+            }
+        }
+        if (line.isNotEmpty()) lines += line
+        return lines
     }
 
     /** Tageszeilen mit denselben Temperaturbalken wie in der App. */
