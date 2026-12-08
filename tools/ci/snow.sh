@@ -11,11 +11,16 @@ adb shell settings put global hide_error_dialogs 1
 adb shell am start -n $PKG/.MainActivity
 sleep 35
 adb shell am broadcast -n $PKG/.DebugRenderReceiver -a $PKG.DEBUG_PIN --es style MEDIUM
-sleep 6
-adb shell uiautomator dump /sdcard/ui.xml
-adb pull /sdcard/ui.xml "$OUT/ui.xml"
-python3 tools/ci/tap_add.py "$OUT/ui.xml" | while read -r x y; do adb shell input tap "$x" "$y"; done
+# Der Dialog braucht manchmal laenger, und uiautomator scheitert gern beim ersten Versuch
+for try in 1 2 3 4 5 6; do
+  sleep 5
+  shot "pin-$try"
+  adb shell uiautomator dump /sdcard/ui.xml && adb pull /sdcard/ui.xml "$OUT/ui-$try.xml" || continue
+  xy=$(python3 tools/ci/tap_add.py "$OUT/ui-$try.xml")
+  if [ -n "$xy" ]; then adb shell input tap $xy; break; fi
+done
 sleep 8
+shot nach-pin
 adb shell input keyevent KEYCODE_HOME
 # Szene direkt vor der Aufnahme setzen, sonst ueberschreibt echtes Wetter sie
 for k in 1 2; do
