@@ -6,8 +6,6 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import de.tonyapps.wetter.sky.SkyParams
-import kotlin.math.PI
-import kotlin.math.sin
 import kotlin.random.Random
 
 class PrecipLoop(val frames: List<Bitmap>, val intervalMs: Int)
@@ -18,11 +16,12 @@ class PrecipLoop(val frames: List<Bitmap>, val intervalMs: Int)
  */
 object PrecipLayer {
     private const val RAIN_FRAMES = 10
-    private const val SNOW_FRAMES = 16
+
+    /** Reiner Schnee laeuft nicht ueber Bitmaps, sondern als Vektor-Animation, siehe [SnowLayer]. */
+    fun isPureSnow(p: SkyParams) = p.snow > .05f && p.rain < .05f
 
     /** `unit` ist die Pixelzahl pro dp in dieser Ebene, so bleiben Tropfen in jeder Widget-Groesse gleich fein. */
     fun render(width: Int, height: Int, unit: Float, p: SkyParams): PrecipLoop? = when {
-        p.snow > .05f && p.rain < .05f -> PrecipLoop(snow(width, height, unit, p.snow), 140)
         p.rain > .05f -> {
             val frames = rain(width, height, unit, p.rain, p.snow)
             PrecipLoop(if (p.storm > .5f) withLightning(frames, width, height, unit) else frames, 80)
@@ -67,36 +66,6 @@ object PrecipLayer {
                     val y = ((flakes.nextFloat() + t) % 1f) * height
                     c.drawCircle(flakes.nextFloat() * width, y, 1.1f * unit, paint)
                 }
-            }
-            bitmap
-        }
-    }
-
-    private fun snow(width: Int, height: Int, unit: Float, snow: Float): List<Bitmap> {
-        val random = Random(5)
-        val count = (width * height / (unit * unit) * snow * .004f).toInt().coerceIn(24, 220)
-        class Flake(val x: Float, val y: Float, val r: Float, val alpha: Int, val sway: Float, val phase: Float)
-        val flakes = List(count) {
-            val near = random.nextFloat()
-            Flake(
-                x = random.nextFloat() * width,
-                y = random.nextFloat(),
-                r = (.8f + near * 1.5f) * unit,
-                alpha = (120 + near * 125).toInt(),
-                sway = (2f + near * 3f) * unit,
-                phase = random.nextFloat() * 6.28f,
-            )
-        }
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        return List(SNOW_FRAMES) { frame ->
-            val bitmap = blank(width, height)
-            val c = Canvas(bitmap)
-            val t = frame / SNOW_FRAMES.toFloat()
-            flakes.forEach { f ->
-                val y = ((f.y + t) % 1f) * (height + 2 * f.r) - f.r
-                val x = f.x + sin(t * 2 * PI.toFloat() + f.phase) * f.sway
-                paint.color = 0xFFFFFF or (f.alpha shl 24)
-                c.drawCircle(x, y, f.r, paint)
             }
             bitmap
         }

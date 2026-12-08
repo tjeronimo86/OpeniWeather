@@ -1,5 +1,8 @@
 # Update-Verlauf
 
+## 1.18 – 8. Dezember 2026
+- Schnee im Widget fällt jetzt flüssig mit voller Bildrate statt ruckelig mit etwa 7 Bildern pro Sekunde, in drei Ebenen mit leichtem Pendeln
+
 ## 1.17 – 1. Dezember 2026
 - Neue Highlights oben auf der Seite: Regen, starke Böen, Frost, Temperatursprünge, Vergleich mit gestern und hoher UV-Index auf einen Blick
 - Die Stunden- und die 10-Tage-Vorhersage lassen sich zwischen Bedingungen, Niederschlag und Wind umschalten

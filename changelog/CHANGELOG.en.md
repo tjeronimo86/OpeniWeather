@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.18 – December 8, 2026
+- Widget snow now falls smoothly at full frame rate instead of stuttering at about 7 frames per second, in three layers with a gentle sway
+
 ## 1.17 – December 1, 2026
 - New Highlights at the top of the page: rain, strong gusts, frost, temperature swings, comparison with yesterday and high UV at a glance
 - The hourly and 10-day forecasts switch between Conditions, Precipitation and Wind

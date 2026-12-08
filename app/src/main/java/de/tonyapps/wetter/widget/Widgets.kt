@@ -134,6 +134,7 @@ object Widgets {
         // neuen Bilder an die alten angehaengt, und der Himmel von gestern liefe weiter mit.
         views.removeAllViews(R.id.widget_sky)
         views.removeAllViews(R.id.widget_precip)
+        views.removeAllViews(R.id.widget_snow)
         // Der ViewFlipper blendet nur sauber, wenn das neue Bild ueber dem alten liegt. Beim
         // Sprung vom letzten aufs erste Bild liegt es darunter. Deshalb stehen die Bilder
         // mehrfach hintereinander: Jeder Durchlauf geht als normaler Wechsel in den naechsten
@@ -147,6 +148,9 @@ object Widgets {
         layers.precip?.let { loop ->
             loop.frames.forEach { views.addView(R.id.widget_precip, frameView(context, it)) }
             views.setInt(R.id.widget_precip, "setFlipInterval", loop.intervalMs)
+        }
+        if (PrecipLayer.isPureSnow(sky)) {
+            views.addView(R.id.widget_snow, SnowLayer.view(context, width, height, sky.snow))
         }
         views.setImageViewBitmap(R.id.widget_image, renderer.overlay(style, place, weather, width, height, sky))
         return views
@@ -206,6 +210,7 @@ object Widgets {
         val views = RemoteViews(context.packageName, R.layout.widget_root)
         views.removeAllViews(R.id.widget_sky)
         views.removeAllViews(R.id.widget_precip)
+        views.removeAllViews(R.id.widget_snow)
         views.setImageViewBitmap(R.id.widget_image, renderer.render(style, place, weather, width, height))
         return views
     }

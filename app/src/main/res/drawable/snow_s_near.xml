@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Erzeugt von tools/snow/gen_snow.py, nicht von Hand bearbeiten -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="158dp"
+            android:height="158dp"
+            android:viewportWidth="158"
+            android:viewportHeight="158">
+        <group android:name="near_fall">
+            <group android:name="near_sway0">
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:fillAlpha="0.92"
+                    android:pathData="M28.53,112.04a1.48,1.48 0 1,0 2.96,0a1.48,1.48 0 1,0 -2.96,0M28.53,-45.96a1.48,1.48 0 1,0 2.96,0a1.48,1.48 0 1,0 -2.96,0M67.63,26.42a1.46,1.46 0 1,0 2.91,0a1.46,1.46 0 1,0 -2.91,0M67.63,-131.58a1.46,1.46 0 1,0 2.91,0a1.46,1.46 0 1,0 -2.91,0M135.71,47.4a1.58,1.58 0 1,0 3.15,0a1.58,1.58 0 1,0 -3.15,0M135.71,-110.6a1.58,1.58 0 1,0 3.15,0a1.58,1.58 0 1,0 -3.15,0M107.94,76.95a1.73,1.73 0 1,0 3.46,0a1.73,1.73 0 1,0 -3.46,0M107.94,-81.05a1.73,1.73 0 1,0 3.46,0a1.73,1.73 0 1,0 -3.46,0M76.09,136.04a1.53,1.53 0 1,0 3.07,0a1.53,1.53 0 1,0 -3.07,0M76.09,-21.96a1.53,1.53 0 1,0 3.07,0a1.53,1.53 0 1,0 -3.07,0M106.03,124.12a1.6,1.6 0 1,0 3.19,0a1.6,1.6 0 1,0 -3.19,0M106.03,-33.88a1.6,1.6 0 1,0 3.19,0a1.6,1.6 0 1,0 -3.19,0" />
+            </group>
+            <group android:name="near_sway1">
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:fillAlpha="0.92"
+                    android:pathData="M136.93,42.14a1.54,1.54 0 1,0 3.09,0a1.54,1.54 0 1,0 -3.09,0M136.93,-115.86a1.54,1.54 0 1,0 3.09,0a1.54,1.54 0 1,0 -3.09,0M40.89,72.65a1.46,1.46 0 1,0 2.92,0a1.46,1.46 0 1,0 -2.92,0M40.89,-85.35a1.46,1.46 0 1,0 2.92,0a1.46,1.46 0 1,0 -2.92,0M52.47,15.95a1.91,1.91 0 1,0 3.81,0a1.91,1.91 0 1,0 -3.81,0M52.47,-142.05a1.91,1.91 0 1,0 3.81,0a1.91,1.91 0 1,0 -3.81,0M14.64,22.1a1.87,1.87 0 1,0 3.73,0a1.87,1.87 0 1,0 -3.73,0M14.64,-135.9a1.87,1.87 0 1,0 3.73,0a1.87,1.87 0 1,0 -3.73,0M130.21,17.57a1.7,1.7 0 1,0 3.4,0a1.7,1.7 0 1,0 -3.4,0M130.21,-140.43a1.7,1.7 0 1,0 3.4,0a1.7,1.7 0 1,0 -3.4,0" />
+            </group>
+        </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="near_fall">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateY"
+                android:valueFrom="0"
+                android:valueTo="158"
+                android:valueType="floatType"
+                android:duration="3950"
+                android:repeatCount="infinite"
+                android:repeatMode="restart"
+                android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+    <target android:name="near_sway0">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateX"
+                android:valueFrom="-3.6"
+                android:valueTo="3.6"
+                android:valueType="floatType"
+                android:duration="2600"
+                android:repeatCount="infinite"
+                android:repeatMode="reverse"
+                android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+    <target android:name="near_sway1">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateX"
+                android:valueFrom="3.6"
+                android:valueTo="-3.6"
+                android:valueType="floatType"
+                android:duration="3700"
+                android:repeatCount="infinite"
+                android:repeatMode="reverse"
+                android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+</animated-vector>

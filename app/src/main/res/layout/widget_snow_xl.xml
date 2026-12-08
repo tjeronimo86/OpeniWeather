@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Erzeugt von tools/snow/gen_snow.py, nicht von Hand bearbeiten -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:importantForAccessibility="noHideDescendants">
+    <ProgressBar
+        android:id="@+id/snow_base"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:maxWidth="10000dp"
+        android:maxHeight="10000dp"
+        android:indeterminate="true"
+        android:indeterminateOnly="false"
+        android:indeterminateDrawable="@drawable/snow_xl_base"
+        android:importantForAccessibility="no" />
+    <ProgressBar
+        android:id="@+id/snow_near"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:maxWidth="10000dp"
+        android:maxHeight="10000dp"
+        android:indeterminate="true"
+        android:indeterminateOnly="false"
+        android:indeterminateDrawable="@drawable/snow_xl_near"
+        android:importantForAccessibility="no" />
+</FrameLayout>

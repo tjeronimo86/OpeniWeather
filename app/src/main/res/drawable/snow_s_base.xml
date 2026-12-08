@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Erzeugt von tools/snow/gen_snow.py, nicht von Hand bearbeiten -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="158dp"
+            android:height="158dp"
+            android:viewportWidth="158"
+            android:viewportHeight="158">
+        <group android:name="far_fall">
+            <group android:name="far_sway0">
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:fillAlpha="0.5"
+                    android:pathData="M71.16,121.78a0.59,0.59 0 1,0 1.19,0a0.59,0.59 0 1,0 -1.19,0M71.16,-36.22a0.59,0.59 0 1,0 1.19,0a0.59,0.59 0 1,0 -1.19,0M83.5,12.66a0.79,0.79 0 1,0 1.58,0a0.79,0.79 0 1,0 -1.58,0M83.5,-145.34a0.79,0.79 0 1,0 1.58,0a0.79,0.79 0 1,0 -1.58,0M51.69,48.89a0.83,0.83 0 1,0 1.67,0a0.83,0.83 0 1,0 -1.67,0M51.69,-109.11a0.83,0.83 0 1,0 1.67,0a0.83,0.83 0 1,0 -1.67,0M53.79,98.96a0.61,0.61 0 1,0 1.21,0a0.61,0.61 0 1,0 -1.21,0M53.79,-59.04a0.61,0.61 0 1,0 1.21,0a0.61,0.61 0 1,0 -1.21,0M142.79,129.25a0.72,0.72 0 1,0 1.43,0a0.72,0.72 0 1,0 -1.43,0M142.79,-28.75a0.72,0.72 0 1,0 1.43,0a0.72,0.72 0 1,0 -1.43,0M61.65,122.21a0.55,0.55 0 1,0 1.1,0a0.55,0.55 0 1,0 -1.1,0M61.65,-35.79a0.55,0.55 0 1,0 1.1,0a0.55,0.55 0 1,0 -1.1,0M35.92,70.81a0.82,0.82 0 1,0 1.65,0a0.82,0.82 0 1,0 -1.65,0M35.92,-87.19a0.82,0.82 0 1,0 1.65,0a0.82,0.82 0 1,0 -1.65,0M153.62,96.24a0.72,0.72 0 1,0 1.43,0a0.72,0.72 0 1,0 -1.43,0M153.62,-61.76a0.72,0.72 0 1,0 1.43,0a0.72,0.72 0 1,0 -1.43,0M92.9,83.45a0.64,0.64 0 1,0 1.27,0a0.64,0.64 0 1,0 -1.27,0M92.9,-74.55a0.64,0.64 0 1,0 1.27,0a0.64,0.64 0 1,0 -1.27,0M120.35,128.58a0.7,0.7 0 1,0 1.39,0a0.7,0.7 0 1,0 -1.39,0M120.35,-29.42a0.7,0.7 0 1,0 1.39,0a0.7,0.7 0 1,0 -1.39,0M144.01,112.93a0.8,0.8 0 1,0 1.61,0a0.8,0.8 0 1,0 -1.61,0M144.01,-45.07a0.8,0.8 0 1,0 1.61,0a0.8,0.8 0 1,0 -1.61,0M21.54,106.8a0.72,0.72 0 1,0 1.45,0a0.72,0.72 0 1,0 -1.45,0M21.54,-51.2a0.72,0.72 0 1,0 1.45,0a0.72,0.72 0 1,0 -1.45,0M17.3,8.01a0.76,0.76 0 1,0 1.52,0a0.76,0.76 0 1,0 -1.52,0M17.3,-149.99a0.76,0.76 0 1,0 1.52,0a0.76,0.76 0 1,0 -1.52,0" />
+            </group>
+            <group android:name="far_sway1">
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:fillAlpha="0.5"
+                    android:pathData="M115.54,68.5a0.76,0.76 0 1,0 1.52,0a0.76,0.76 0 1,0 -1.52,0M115.54,-89.5a0.76,0.76 0 1,0 1.52,0a0.76,0.76 0 1,0 -1.52,0M5.61,147.41a0.69,0.69 0 1,0 1.37,0a0.69,0.69 0 1,0 -1.37,0M5.61,-10.59a0.69,0.69 0 1,0 1.37,0a0.69,0.69 0 1,0 -1.37,0M30.6,28.2a0.78,0.78 0 1,0 1.56,0a0.78,0.78 0 1,0 -1.56,0M30.6,-129.8a0.78,0.78 0 1,0 1.56,0a0.78,0.78 0 1,0 -1.56,0M31.66,151.06a0.84,0.84 0 1,0 1.68,0a0.84,0.84 0 1,0 -1.68,0M31.66,-6.94a0.84,0.84 0 1,0 1.68,0a0.84,0.84 0 1,0 -1.68,0M102.29,19.61a0.6,0.6 0 1,0 1.2,0a0.6,0.6 0 1,0 -1.2,0M102.29,-138.39a0.6,0.6 0 1,0 1.2,0a0.6,0.6 0 1,0 -1.2,0M28.86,132.91a0.72,0.72 0 1,0 1.44,0a0.72,0.72 0 1,0 -1.44,0M28.86,-25.09a0.72,0.72 0 1,0 1.44,0a0.72,0.72 0 1,0 -1.44,0M142.96,20.01a0.74,0.74 0 1,0 1.48,0a0.74,0.74 0 1,0 -1.48,0M142.96,-137.99a0.74,0.74 0 1,0 1.48,0a0.74,0.74 0 1,0 -1.48,0M122.45,80.12a0.77,0.77 0 1,0 1.53,0a0.77,0.77 0 1,0 -1.53,0M122.45,-77.88a0.77,0.77 0 1,0 1.53,0a0.77,0.77 0 1,0 -1.53,0M135.3,57.35a0.65,0.65 0 1,0 1.31,0a0.65,0.65 0 1,0 -1.31,0M135.3,-100.65a0.65,0.65 0 1,0 1.31,0a0.65,0.65 0 1,0 -1.31,0M102.55,39.9a0.82,0.82 0 1,0 1.63,0a0.82,0.82 0 1,0 -1.63,0M102.55,-118.1a0.82,0.82 0 1,0 1.63,0a0.82,0.82 0 1,0 -1.63,0M80.4,77.97a0.78,0.78 0 1,0 1.56,0a0.78,0.78 0 1,0 -1.56,0M80.4,-80.03a0.78,0.78 0 1,0 1.56,0a0.78,0.78 0 1,0 -1.56,0M24.28,119.11a0.81,0.81 0 1,0 1.62,0a0.81,0.81 0 1,0 -1.62,0M24.28,-38.89a0.81,0.81 0 1,0 1.62,0a0.81,0.81 0 1,0 -1.62,0" />
+            </group>
+        </group>
+        <group android:name="mid_fall">
+            <group android:name="mid_sway0">
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:fillAlpha="0.72"
+                    android:pathData="M32.14,48.96a1.14,1.14 0 1,0 2.28,0a1.14,1.14 0 1,0 -2.28,0M32.14,-109.04a1.14,1.14 0 1,0 2.28,0a1.14,1.14 0 1,0 -2.28,0M50.81,1.98a1.13,1.13 0 1,0 2.25,0a1.13,1.13 0 1,0 -2.25,0M50.81,-156.02a1.13,1.13 0 1,0 2.25,0a1.13,1.13 0 1,0 -2.25,0M30.46,61.6a1.19,1.19 0 1,0 2.38,0a1.19,1.19 0 1,0 -2.38,0M30.46,-96.4a1.19,1.19 0 1,0 2.38,0a1.19,1.19 0 1,0 -2.38,0M103.86,75.32a1.15,1.15 0 1,0 2.29,0a1.15,1.15 0 1,0 -2.29,0M103.86,-82.68a1.15,1.15 0 1,0 2.29,0a1.15,1.15 0 1,0 -2.29,0M138.48,7.44a1.22,1.22 0 1,0 2.44,0a1.22,1.22 0 1,0 -2.44,0M138.48,-150.56a1.22,1.22 0 1,0 2.44,0a1.22,1.22 0 1,0 -2.44,0M101.07,19.44a0.96,0.96 0 1,0 1.91,0a0.96,0.96 0 1,0 -1.91,0M101.07,-138.56a0.96,0.96 0 1,0 1.91,0a0.96,0.96 0 1,0 -1.91,0M73.67,54.3a1.12,1.12 0 1,0 2.23,0a1.12,1.12 0 1,0 -2.23,0M73.67,-103.7a1.12,1.12 0 1,0 2.23,0a1.12,1.12 0 1,0 -2.23,0M20.26,32.97a1,1 0 1,0 2,0a1,1 0 1,0 -2,0M20.26,-125.03a1,1 0 1,0 2,0a1,1 0 1,0 -2,0" />
+            </group>
+            <group android:name="mid_sway1">
+                <path
+                    android:fillColor="#FFFFFF"
+                    android:fillAlpha="0.72"
+                    android:pathData="M102.41,118.3a1.15,1.15 0 1,0 2.3,0a1.15,1.15 0 1,0 -2.3,0M102.41,-39.7a1.15,1.15 0 1,0 2.3,0a1.15,1.15 0 1,0 -2.3,0M28.05,82.99a0.95,0.95 0 1,0 1.89,0a0.95,0.95 0 1,0 -1.89,0M28.05,-75.01a0.95,0.95 0 1,0 1.89,0a0.95,0.95 0 1,0 -1.89,0M61.54,112.69a1.27,1.27 0 1,0 2.55,0a1.27,1.27 0 1,0 -2.55,0M61.54,-45.31a1.27,1.27 0 1,0 2.55,0a1.27,1.27 0 1,0 -2.55,0M110.58,25.46a1.12,1.12 0 1,0 2.24,0a1.12,1.12 0 1,0 -2.24,0M110.58,-132.54a1.12,1.12 0 1,0 2.24,0a1.12,1.12 0 1,0 -2.24,0M37.12,14.91a0.98,0.98 0 1,0 1.96,0a0.98,0.98 0 1,0 -1.96,0M37.12,-143.09a0.98,0.98 0 1,0 1.96,0a0.98,0.98 0 1,0 -1.96,0M150.65,63.52a0.93,0.93 0 1,0 1.85,0a0.93,0.93 0 1,0 -1.85,0M150.65,-94.48a0.93,0.93 0 1,0 1.85,0a0.93,0.93 0 1,0 -1.85,0M28.13,91.6a1.08,1.08 0 1,0 2.16,0a1.08,1.08 0 1,0 -2.16,0M28.13,-66.4a1.08,1.08 0 1,0 2.16,0a1.08,1.08 0 1,0 -2.16,0" />
+            </group>
+        </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="far_fall">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateY"
+                android:valueFrom="0"
+                android:valueTo="158"
+                android:valueType="floatType"
+                android:duration="9875"
+                android:repeatCount="infinite"
+                android:repeatMode="restart"
+                android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+    <target android:name="far_sway0">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateX"
+                android:valueFrom="-1.4"
+                android:valueTo="1.4"
+                android:valueType="floatType"
+                android:duration="2600"
+                android:repeatCount="infinite"
+                android:repeatMode="reverse"
+                android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+    <target android:name="far_sway1">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateX"
+                android:valueFrom="1.4"
+                android:valueTo="-1.4"
+                android:valueType="floatType"
+                android:duration="3700"
+                android:repeatCount="infinite"
+                android:repeatMode="reverse"
+                android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+    <target android:name="mid_fall">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateY"
+                android:valueFrom="0"
+                android:valueTo="158"
+                android:valueType="floatType"
+                android:duration="6077"
+                android:repeatCount="infinite"
+                android:repeatMode="restart"
+                android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+    <target android:name="mid_sway0">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateX"
+                android:valueFrom="-2.4"
+                android:valueTo="2.4"
+                android:valueType="floatType"
+                android:duration="2600"
+                android:repeatCount="infinite"
+                android:repeatMode="reverse"
+                android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+    <target android:name="mid_sway1">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="translateX"
+                android:valueFrom="2.4"
+                android:valueTo="-2.4"
+                android:valueType="floatType"
+                android:duration="3700"
+                android:repeatCount="infinite"
+                android:repeatMode="reverse"
+                android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+</animated-vector>

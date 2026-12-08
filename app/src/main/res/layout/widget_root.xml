@@ -28,6 +28,13 @@
         android:autoStart="true"
         android:flipInterval="80" />
 
+    <!-- Reiner Schnee als Vektor-Animation mit voller Bildrate, siehe SnowLayer -->
+    <FrameLayout
+        android:id="@+id/widget_snow"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="noHideDescendants" />
+
     <!-- Text und Symbole bleiben als feste Ebene darueber -->
     <ImageView
         android:id="@+id/widget_image"

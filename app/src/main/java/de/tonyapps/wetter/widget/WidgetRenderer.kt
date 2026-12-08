@@ -112,7 +112,8 @@ class WidgetRenderer(private val context: Context) {
         val fullW = widthDp.coerceIn(100, 600) * density
         val fullH = heightDp.coerceIn(100, 700) * density
         val budget = metrics.widthPixels * metrics.heightPixels * 6L * 8 / 10 - (fullW * fullH * 4).toLong()
-        val wet = p.rain > .05f || p.snow > .05f
+        // Reiner Schnee braucht keinen Bildspeicher, er laeuft als Vektor-Animation
+        val wet = p.rain > .05f
         val cloudBytes = budget * (if (wet) 62 else 100) / 100
         val cloudScale = min(1f, sqrt(cloudBytes / (SKY_FRAMES * 4f * fullW * fullH)))
         val clouds = SkyBitmap.clouds(context, (fullW * cloudScale).toInt(), (fullH * cloudScale).toInt(), p)
